@@ -33,7 +33,15 @@ import {
   Building2,
   Star,
 } from "lucide-react";
-
+import { db } from"./firebase";
+import{
+    collection,
+    addDoc,
+    onSnapshot,
+    updateDoc,
+    doc,
+    serverTimestamp,
+} from "firebase/firestore";
 const STATUS_OPTIONS = [
   "Application Received",
   "Under Process",
@@ -121,7 +129,7 @@ export default function App() {
 
   const [services, setServices] = useState(() => {
     try {
-      const saved = localStorage.getItem("les_services");
+      const saved = collection(db,"applications".getItem("les_services");
       return saved ? JSON.parse(saved) : DEFAULT_SERVICES;
     } catch {
       return DEFAULT_SERVICES;
@@ -130,7 +138,7 @@ export default function App() {
 
   const [settings, setSettings] = useState(() => {
     try {
-      const saved = localStorage.getItem("les_settings");
+      const saved = collection(db,"applications".getItem("les_settings");
       return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
     } catch {
       return DEFAULT_SETTINGS;
@@ -139,7 +147,7 @@ export default function App() {
 
   const [applications, setApplications] = useState(() => {
     try {
-      const saved = localStorage.getItem("les_applications");
+      const saved = collection(db,"applications".getItem("les_applications");
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -147,15 +155,15 @@ export default function App() {
   });
 
   useEffect(() => {
-    localStorage.setItem("les_services", JSON.stringify(services));
+    collection(db,"applications".setItem("les_services", JSON.stringify(services));
   }, [services]);
 
   useEffect(() => {
-    localStorage.setItem("les_settings", JSON.stringify(settings));
+    collection(db,"applications".setItem("les_settings", JSON.stringify(settings));
   }, [settings]);
 
   useEffect(() => {
-    localStorage.setItem("les_applications", JSON.stringify(applications));
+    collection(db,"applications".setItem("les_applications", JSON.stringify(applications));
   }, [applications]);
 
   const [selectedServiceId, setSelectedServiceId] = useState(DEFAULT_SERVICES[0].id);
