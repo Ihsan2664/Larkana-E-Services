@@ -271,11 +271,11 @@ export default function App() {
 
   const handleAdminLogin = (e) => {
     e.preventDefault();
-    if (adminUser === "admin" && adminPass === "Larkana@2026") {
+    if (adminUser === "admin" && adminPass === "Sami@2664") {
       setIsAdmin(true);
       setAdminLoginErr("");
     } else {
-      setAdminLoginErr("Invalid credentials. Use admin / Larkana@2026");
+      setAdminLoginErr("Invalid credentials. Conatct Ihsan Asad Memon");
     }
   };
 
