@@ -1,32 +1,21 @@
+// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth, signInAnonymously } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAXxzKDzquosVr6BBhRtK0vaPpWal3c7EI",
+  authDomain: "larkana-e-services.firebaseapp.com",
+  projectId: "larkana-e-services",
+  storageBucket: "larkana-e-services.firebasestorage.app",
+  messagingSenderId: "506342453714",
+  appId: "1:506342453714:web:c270b016d8960ea2e2180b",
+  measurementId: "G-SPJ3YPRGHL"
 };
 
-export const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
-
-let app = null;
-let auth = null;
-let db = null;
-let storage = null;
-
-if (isFirebaseConfigured) {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-  storage = getStorage(app);
-  signInAnonymously(auth).catch((error) => {
-    console.error("Firebase Auth Error:", error);
-  });
-}
-
-export { auth, db, storage };
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
